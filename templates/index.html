@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CI/CD Task Manager</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 850px; margin: 40px auto; padding: 0 20px; background:#f5f7fb; }
+    .card { background:white; border-radius:14px; padding:24px; box-shadow:0 8px 30px rgba(0,0,0,.08); }
+    h1 { margin-top:0; }
+    form.add { display:flex; gap:10px; margin-bottom:22px; }
+    input { flex:1; padding:12px; border:1px solid #ccd3df; border-radius:8px; }
+    button { padding:10px 14px; border:0; border-radius:8px; cursor:pointer; }
+    .add-btn { background:#222; color:white; }
+    .task { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-top:1px solid #eee; }
+    .done { text-decoration:line-through; opacity:.6; }
+    .actions { display:flex; gap:8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>CI/CD Automated Testing Demo</h1>
+    <p>Flask Task Manager used to demonstrate GitHub → Jenkins → pytest → Docker.</p>
+
+    <form class="add" method="post" action="/tasks">
+      <input name="title" placeholder="New task" required>
+      <button class="add-btn" type="submit">Add</button>
+    </form>
+
+    {% for task in tasks %}
+    <div class="task">
+      <span class="{{ 'done' if task['status'] == 'Done' else '' }}">
+        #{{ task['id'] }} — {{ task['title'] }} ({{ task['status'] }})
+      </span>
+      <div class="actions">
+        <form method="post" action="/tasks/{{ task['id'] }}/toggle"><button type="submit">Toggle</button></form>
+        <form method="post" action="/tasks/{{ task['id'] }}/delete"><button type="submit">Delete</button></form>
+      </div>
+    </div>
+    {% else %}
+      <p>No tasks yet.</p>
+    {% endfor %}
+  </div>
+</body>
+</html>
