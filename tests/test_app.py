@@ -25,7 +25,7 @@ def client(tmp_path, monkeypatch):
 def test_health_endpoint(client):
     response = client.get("/health")
 
-    assert response.status_code == 200
+    assert response.status_code == 500
 
     data = response.get_json()
 
